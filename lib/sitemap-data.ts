@@ -138,6 +138,11 @@ export function buildSitemapEntries(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.75,
     }),
+    // Figma landing page: no trustworthy route-level date — omit lastModified.
+    sitemapEntry("/figma", {
+      changeFrequency: "monthly",
+      priority: 0.8,
+    }),
     sitemapEntry("/changelog", {
       lastModified: newestChangelog,
       changeFrequency: "monthly",
