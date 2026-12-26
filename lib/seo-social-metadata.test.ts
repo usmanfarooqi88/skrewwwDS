@@ -78,7 +78,7 @@ describe("SEO-1A — social metadata parity on indexable pages", () => {
     expect(meta.twitter).toMatchObject({ card: "summary_large_image", title: "T", description: "D" });
   });
 
-  it("homepage inherits the root OG image and uses the current product description", async () => {
+  it("homepage keeps the default OG image and shares its own title and description", async () => {
     // app/layout imports next/font, which cannot load under Vitest — assert on source.
     const layout = readFileSync(join(root, "app", "layout.tsx"), "utf8");
     expect(layout).toContain("images: [{ url: getDefaultSocialImageUrl() }]");
@@ -87,7 +87,12 @@ describe("SEO-1A — social metadata parity on indexable pages", () => {
       "React and TypeScript design system with accessible, token-driven components, a shadcn-compatible registry, a paired Figma library, and machine-readable contracts for AI coding agents.",
     );
     const home = (await import("@/app/page")).metadata;
-    expect(home.openGraph).toBeUndefined();
+    expect(home.openGraph).toMatchObject({
+      title: "Skrewww: Free Figma Design System with React Components",
+      description: home.description,
+      url: siteConfig.origin,
+    });
+    expect(ogImageUrls(home)).toEqual([socialImage]);
     expect(home.alternates?.canonical).toBe(siteConfig.origin);
   });
 

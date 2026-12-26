@@ -5,6 +5,7 @@ import { getImplementedMaturityCounts, getImplementedRegistryEntries } from "@/l
 import { getCategoryPageHref } from "@/lib/category-content";
 import type { CategoryName } from "@/lib/category-content";
 import { siteConfig } from "@/lib/site-config";
+import { pageSocialMetadata } from "@/lib/social-metadata";
 import { Card } from "@/components/ui/Card";
 import { TokenPillRow } from "@/components/TokenPill";
 import { HomeHeroCtas } from "@/components/HomeHeroCtas";
@@ -12,7 +13,18 @@ import { cn } from "@/lib/cn";
 import { JsonLd } from "@/components/docs/JsonLd";
 import { siteStructuredData } from "@/lib/structured-data";
 
+const homeTitle = "Skrewww: Free Figma Design System with React Components";
+const homeDescription =
+  "Free Figma design system file with matching React and TypeScript components: accessible, token-driven, with a shadcn-compatible registry and contracts for AI coding agents.";
+
 export const metadata: Metadata = {
+  title: { absolute: homeTitle },
+  description: homeDescription,
+  ...pageSocialMetadata({
+    title: homeTitle,
+    description: homeDescription,
+    url: siteConfig.origin,
+  }),
   // Homepage owns the default document title and its self-canonical.
   // Root layout no longer sets a sitewide canonical (that forced hubs to
   // inherit https://skrewww.com incorrectly).
@@ -114,6 +126,11 @@ export default function HomePage() {
           from current facts instead of model memory.
         </p>
         <HomeHeroCtas />
+        <p className="mt-3 text-sm">
+          <Link href="/figma" className="text-brand-600 underline underline-offset-2">
+            See what&rsquo;s in the free Figma file
+          </Link>
+        </p>
       </div>
 
       <div className="mb-10 sm:mb-16">
